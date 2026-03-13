@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Dice Space</title>
+    <style>
+        :root {
+            --primary: #7d5fff;
+            --bg: #050505;
+            --text: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at center, #1a1a2e 0%, #050505 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        #dice {
+            font-size: 10rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.3s;
+            user-select: none;
+            filter: drop-shadow(0 0 15px var(--primary));
+        }
+
+        #dice:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        #dice:active {
+            transform: scale(0.9);
+        }
+
+        .instruction {
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Efecto de estrellitas aleatorias */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Lanza el Azar</h1>
+        <div id="dice">🎲</div>
+        <p class="instruction">Haz clic en el dado para desafiar al destino</p>
+    </div>
+
+    <script>
+        const dice = document.getElementById('dice');
+        const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+
+        dice.addEventListener('click', () => {
+            // Animación simple de "sacudida"
+            dice.style.transform = "rotate(360deg)";
+            
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * faces.length);
+                dice.textContent = faces[randomIndex];
+                dice.style.transform = "rotate(0deg)";
+            }, 200);
+        });
+
+        // Crear estrellas de fondo
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+            document.body.appendChild(star);
+        }
+    </script>
+</body>
+</html>
